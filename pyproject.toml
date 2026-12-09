@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gguf-weight-editor"
+version = "0.1.0"
+description = "Inspect and edit weights and metadata in GGUF model files"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "gguf-weight-editor contributors" }]
+keywords = ["gguf", "ggml", "llama.cpp", "quantization", "model-editing"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+# The core is intentionally dependency-free (pure standard library), so the
+# tool can run anywhere Python 3.10+ runs. See README.md ("Limitations")
+# for the performance trade-off and the planned NumPy backend.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+gguf-edit = "gguf_editor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

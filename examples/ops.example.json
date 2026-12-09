@@ -1,0 +1,11 @@
+{
+  "ops": [
+    { "op": "scale", "tensor": "*ffn_gate*.weight", "factor": 1.05 },
+    { "op": "zero", "tensor": "blk.0.attn_output.weight" },
+    { "op": "fill", "tensor": "output_norm.weight", "value": 1.0 },
+    { "op": "clamp", "tensor": "*.weight", "min": -8.0, "max": 8.0 },
+    { "op": "set", "tensor": "token_embd.weight", "indices": [0, 1, 2], "values": [0.0, 0.0, 0.0] },
+    { "op": "set_metadata", "key": "general.name", "value": "my-edited-model" },
+    { "op": "convert", "tensor": "*.weight", "type": "q8_0" }
+  ]
+}
